@@ -42,13 +42,13 @@ describe("contact brief builder helpers", () => {
     expect(text).toContain("Estimated scope: $6k-$10k");
     expect(text).toContain("Launching a web MVP with user auth and billing.");
 
-    const mailto = buildPrefilledMailto("hello@techbckp.com", draft);
-    expect(mailto.startsWith("mailto:hello@techbckp.com?subject=")).toBe(true);
+    const mailto = buildPrefilledMailto("contact@techbckp.com", draft);
+    expect(mailto.startsWith("mailto:contact@techbckp.com?subject=")).toBe(true);
     expect(mailto).toContain(encodeURIComponent("MVP development"));
 
-    const gmail = buildPrefilledGmailUrl("hello@techbckp.com", draft);
+    const gmail = buildPrefilledGmailUrl("contact@techbckp.com", draft);
     expect(gmail.startsWith("https://mail.google.com/mail/?")).toBe(true);
-    expect(gmail).toContain("to=hello%40techbckp.com");
+    expect(gmail).toContain("to=contact%40techbckp.com");
   });
 });
 

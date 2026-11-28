@@ -11,7 +11,11 @@ export const DEFAULT_DESCRIPTION =
   "Techbckp helps founders, coaches, creators, and growing businesses build MVPs, automate workflows, and launch conversion-focused websites without hiring a full tech team.";
 
 export function getContactEmail(): string {
-  return (process.env.NEXT_PUBLIC_CONTACT_EMAIL || "hello@techbckp.com").trim();
+  return (process.env.NEXT_PUBLIC_CONTACT_EMAIL || "contact@techbckp.com").trim();
+}
+
+export function getLegalEmail(): string {
+  return (process.env.NEXT_PUBLIC_LEGAL_EMAIL || "legal@techbckp.com").trim();
 }
 
 export function getSiteUrl(): string {

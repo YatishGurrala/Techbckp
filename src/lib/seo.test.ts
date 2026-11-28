@@ -105,6 +105,7 @@ describe("seo utilities", () => {
     const org = buildOrganizationJsonLd();
     expect(org["@type"]).toBe("Organization");
     expect(org.url).toBe("https://www.techbckp.com");
+    expect(org.contactPoint[0].email).toBe("contact@techbckp.com");
 
     const faq = buildFaqJsonLd([{ q: "Do you take equity?", a: "No, fixed fees." }]);
     expect(faq["@type"]).toBe("FAQPage");

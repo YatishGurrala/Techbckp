@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 import { PageShell } from "@/components/marketing/page-shell";
-import { buildPageMetadata, getContactEmail } from "@/lib/seo";
+import { buildPageMetadata, getLegalEmail } from "@/lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
   title: "Terms of Service",
@@ -10,7 +10,7 @@ export const metadata: Metadata = buildPageMetadata({
 });
 
 export default function TermsOfServicePage() {
-  const contactEmail = getContactEmail();
+  const legalEmail = getLegalEmail();
 
   return (
     <PageShell>
@@ -83,7 +83,7 @@ export default function TermsOfServicePage() {
           <h2>8. Contact Us</h2>
           <p>
             For questions regarding these terms, email{" "}
-            <a href={`mailto:${contactEmail}`}>{contactEmail}</a>.
+            <a href={`mailto:${legalEmail}`}>{legalEmail}</a>.
           </p>
         </div>
       </article>

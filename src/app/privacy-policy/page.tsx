@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 import { PageShell } from "@/components/marketing/page-shell";
-import { buildPageMetadata, getContactEmail } from "@/lib/seo";
+import { buildPageMetadata, getContactEmail, getLegalEmail } from "@/lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
   title: "Privacy Policy",
@@ -12,6 +12,7 @@ export const metadata: Metadata = buildPageMetadata({
 
 export default function PrivacyPolicyPage() {
   const contactEmail = getContactEmail();
+  const legalEmail = getLegalEmail();
 
   return (
     <PageShell>
@@ -87,6 +88,7 @@ export default function PrivacyPolicyPage() {
           <h2>6. Contact Us</h2>
           <p>
             To exercise your privacy rights or ask questions about this policy, email{" "}
+            <a href={`mailto:${legalEmail}`}>{legalEmail}</a>. For general project inquiries, email{" "}
             <a href={`mailto:${contactEmail}`}>{contactEmail}</a>.
           </p>
         </div>

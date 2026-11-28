@@ -25,7 +25,7 @@ export type Qualification = { goodFit: string[]; notFit: string[] };
 
 export const externalLinks = {
   calendly: "https://calendly.com/yatishg/30min",
-  email: `mailto:${process.env.NEXT_PUBLIC_CONTACT_EMAIL || "hello@techbckp.com"}`,
+  email: `mailto:${process.env.NEXT_PUBLIC_CONTACT_EMAIL || "contact@techbckp.com"}`,
 };
 
 export const navItems: NavItem[] = [
