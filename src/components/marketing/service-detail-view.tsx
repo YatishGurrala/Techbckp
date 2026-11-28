@@ -241,8 +241,8 @@ export function ServiceDetailView({
               </ul>
 
               <p className="mt-6 rounded-lg bg-surface-container-low p-4 text-sm text-on-surface-variant">
-                <span className="font-semibold text-on-background">Timeline note: </span>
-                {service.timelineNotes}
+                <span className="font-semibold text-on-background">Timeline &amp; scope note: </span>
+                {service.timelineNotes} All starting prices and timelines shown are indicative planning ranges — final pricing and schedules are confirmed in writing after discovery and depend on your project scope.
               </p>
 
               <div className="mt-6 flex flex-wrap items-center gap-3">
@@ -420,3 +420,4 @@ export function ServiceDetailView({
     </>
   );
 }
+

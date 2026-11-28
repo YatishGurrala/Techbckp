@@ -76,3 +76,4 @@ describe("commercial SEO service pages", () => {
     expect(jsonLd.provider.name).toBe("Techbckp");
   });
 });
+

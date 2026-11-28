@@ -106,9 +106,9 @@ export const SERVICE_PAGES: ServicePageData[] = [
     secondaryCtaLabel: "Explore Our Process",
     secondaryCtaHref: "/process",
     quickFacts: {
-      typicalTimeline: "4 – 6 Weeks",
-      startingBudget: "Starting at $2,000+",
-      engagementModel: "Fixed-scope milestone delivery",
+      typicalTimeline: "4 – 6 Weeks (scope-dependent)",
+      startingBudget: "Indicative: Starting at $2,000+",
+      engagementModel: "Scoped milestone delivery",
       regionsServed: "US, UK, Europe & Remote Worldwide",
     },
     whoWeHelpIntro:
@@ -245,7 +245,7 @@ export const SERVICE_PAGES: ServicePageData[] = [
       { name: "OpenAI & LLM APIs", role: "Structured AI features when core to the product" },
     ],
     pricingSummary:
-      "Lean web MVPs typically start around $2,000 for focused single-workflow builds and range from $4,000 to $12,000+ for multi-role SaaS or marketplace products. Every engagement is scoped upfront with clear deliverables before work begins.",
+      "Consistent with our MVP Launch System pricing, indicative web MVP scopes start around $2,000 and typically range from $2,000 to $10,000+ depending on user roles, integrations, and design depth. Final pricing and timelines depend on your written project scope.",
     pricingDrivers: [
       "Number of distinct user roles (e.g., admin, customer, vendor) and permission rules.",
       "Third-party integrations such as Stripe billing, calendars, CRMs, email, or AI APIs.",
@@ -285,7 +285,7 @@ export const SERVICE_PAGES: ServicePageData[] = [
     faqs: [
       {
         q: "How much does it cost to build an MVP with Techbckp?",
-        a: "Focused single-workflow web MVPs start around $2,000, while broader multi-role web or SaaS MVPs typically fall between $4,000 and $12,000+ depending on integrations, design complexity, and platforms. We provide a clear written scope before starting.",
+        a: "Indicative scopes for focused web MVPs start around $2,000, with typical projects ranging from $2,000 to $10,000+ depending on features, integrations, and platforms. Exact pricing and delivery timelines are finalized in a written scope after discovery.",
       },
       {
         q: "Will I own 100% of the source code and intellectual property?",
@@ -323,9 +323,9 @@ export const SERVICE_PAGES: ServicePageData[] = [
     secondaryCtaLabel: "See How We Work",
     secondaryCtaHref: "/process",
     quickFacts: {
-      typicalTimeline: "6 – 12 Weeks",
-      startingBudget: "Custom scoped by platform & features",
-      engagementModel: "Milestone-based engineering delivery",
+      typicalTimeline: "6 – 12 Weeks (scope-dependent)",
+      startingBudget: "Indicative: Custom scoped by platform",
+      engagementModel: "Scoped milestone delivery",
       regionsServed: "US, UK, Europe & Remote Worldwide",
     },
     whoWeHelpIntro:
@@ -528,8 +528,8 @@ export const SERVICE_PAGES: ServicePageData[] = [
     secondaryCtaLabel: "View Pricing Overview",
     secondaryCtaHref: "/pricing",
     quickFacts: {
-      typicalTimeline: "2 – 4 Weeks",
-      startingBudget: "Starting at $500+",
+      typicalTimeline: "2 – 4 Weeks (scope-dependent)",
+      startingBudget: "Indicative: Starting at $500+",
       engagementModel: "Scoped workflow sprint + handoff",
       regionsServed: "US, UK, Europe & Remote Worldwide",
     },
@@ -665,7 +665,7 @@ export const SERVICE_PAGES: ServicePageData[] = [
       { name: "CiteGPT", role: "Embedded website AI Q&A assistant" },
     ],
     pricingSummary:
-      "Targeted single-workflow automation setups start at $500+, while multi-system AI operations pipelines typically range from $1,500 to $5,000+ depending on the number of tools, custom API work, and approval UIs needed.",
+      "Consistent with our Business Automation Setup pricing, targeted single-workflow automations start around $500+, with typical multi-workflow systems ranging from $500 to $3,000+ (or higher for complex custom AI infrastructure). Final pricing and timelines depend on your tools and workflow scope.",
     pricingDrivers: [
       "Number of external tools and whether clean APIs/webhooks exist.",
       "AI evaluation, structured output validation, and human-in-the-loop review requirements.",
@@ -694,7 +694,7 @@ export const SERVICE_PAGES: ServicePageData[] = [
     faqs: [
       {
         q: "How much does AI workflow automation cost for a small business?",
-        a: "Focused single-workflow setups start around $500, while connected multi-tool AI automation systems typically range from $1,500 to $5,000+. We scope each workflow against the manual hours it saves before you commit.",
+        a: "Indicative starting scopes for single workflows begin around $500+, with typical multi-tool setups ranging from $500 to $3,000+ depending on API complexity and AI validation requirements. Exact pricing is confirmed after auditing your workflow.",
       },
       {
         q: "Do we have to pay for expensive Zapier or Make plans forever?",
@@ -732,9 +732,9 @@ export const SERVICE_PAGES: ServicePageData[] = [
     secondaryCtaLabel: "Explore Our Process",
     secondaryCtaHref: "/process",
     quickFacts: {
-      typicalTimeline: "6 – 12+ Weeks",
-      startingBudget: "Starting at $4,000+ (scoped by complexity)",
-      engagementModel: "Dedicated milestone delivery",
+      typicalTimeline: "6 – 12+ Weeks (scope-dependent)",
+      startingBudget: "Indicative: Starting at $4,000+",
+      engagementModel: "Scoped milestone delivery",
       regionsServed: "US, UK, Europe & Remote Worldwide",
     },
     whoWeHelpIntro:
@@ -870,7 +870,7 @@ export const SERVICE_PAGES: ServicePageData[] = [
       { name: "OpenAI APIs", role: "AI product capabilities with usage metering" },
     ],
     pricingSummary:
-      "Custom SaaS projects are scoped in clear milestone phases — typically starting from $4,000+ for an initial v1 SaaS release and scaling with multi-tenancy depth, third-party integrations, and ongoing feature sprints.",
+      "Indicative starting scopes for production multi-tenant SaaS products begin around $4,000+ (building beyond our $2,000+ MVP Launch System) and scale with workspace permissions, billing rules, and third-party integrations. Final pricing and timelines depend on your documented project scope.",
     pricingDrivers: [
       "Multi-tenant complexity, workspace roles, SSO, or audit-logging requirements.",
       "Billing model — flat subscriptions vs seat-based or usage-metered pricing.",
@@ -968,3 +968,4 @@ export const OVERVIEW_TO_SERVICE_SLUG: Record<string, string> = {
   "Conversion Website Setup": "/services/saas-development",
   "Content Growth System": "/services/ai-automation",
 };
+
