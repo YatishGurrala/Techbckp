@@ -10,6 +10,7 @@ import {
   getServicePageBySlug,
   getServicePagesForBlogPost,
 } from "@/lib/service-pages";
+import { getAllFreeTools } from "@/lib/tools/catalog";
 
 describe("commercial SEO service pages", () => {
   it("defines all four Phase 2 priority service pages with unique SEO metadata", () => {
@@ -35,8 +36,11 @@ describe("commercial SEO service pages", () => {
       expect(page.faqs.length).toBeGreaterThanOrEqual(4);
       // Pre-fill parameter must resolve cleanly in Project Brief Builder.
       expect(normalizeServiceSelection(page.contactServiceParam)).toBeTruthy();
-      // No unpublished Phase 3 tool links yet.
-      expect(page.futureToolSlot).toBeNull();
+      // Every linked tool slot must point to an implemented tool in catalog.
+      const toolHrefs = new Set(getAllFreeTools().map((t) => t.href));
+      if (page.futureToolSlot) {
+        expect(toolHrefs.has(page.futureToolSlot.href)).toBe(true);
+      }
     }
   });
 
@@ -68,6 +72,9 @@ describe("commercial SEO service pages", () => {
     expect(urls).toContain("https://www.techbckp.com/services/mobile-app-development");
     expect(urls).toContain("https://www.techbckp.com/services/ai-automation");
     expect(urls).toContain("https://www.techbckp.com/services/saas-development");
+    expect(urls).toContain("https://www.techbckp.com/tools");
+    expect(urls).toContain("https://www.techbckp.com/tools/app-cost-calculator");
+    expect(urls).toContain("https://www.techbckp.com/tools/automation-roi-calculator");
 
     const mvp = getServicePageBySlug("mvp-development")!;
     const jsonLd = buildServiceDetailJsonLd(mvp);

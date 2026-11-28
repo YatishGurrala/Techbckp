@@ -206,6 +206,60 @@ export function buildServiceDetailJsonLd(service: {
   };
 }
 
+export function buildWebApplicationJsonLd(tool: {
+  name: string;
+  description: string;
+  path: string;
+  applicationCategory?: string;
+}) {
+  const siteUrl = getSiteUrl();
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    name: tool.name,
+    description: tool.description,
+    url: absoluteUrl(tool.path),
+    applicationCategory: tool.applicationCategory ?? "BusinessApplication",
+    operatingSystem: "Any",
+    isAccessibleForFree: true,
+    offers: {
+      "@type": "Offer",
+      price: "0",
+      priceCurrency: "USD",
+    },
+    provider: {
+      "@type": "Organization",
+      name: SITE_NAME,
+      url: siteUrl,
+    },
+  };
+}
+
+export function buildCollectionPageJsonLd(input: {
+  name: string;
+  description: string;
+  path: string;
+  items: Array<{ name: string; description: string; path: string }>;
+}) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    name: input.name,
+    description: input.description,
+    url: absoluteUrl(input.path),
+    mainEntity: {
+      "@type": "ItemList",
+      itemListElement: input.items.map((item, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        name: item.name,
+        description: item.description,
+        url: absoluteUrl(item.path),
+      })),
+    },
+  };
+}
+
 export function buildFaqJsonLd(faqs: Array<{ q: string; a: string }>) {
   return {
     "@context": "https://schema.org",

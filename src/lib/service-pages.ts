@@ -304,7 +304,14 @@ export const SERVICE_PAGES: ServicePageData[] = [
         a: "Yes. We work asynchronously with clear weekly demos, written progress updates, and overlapping strategy call windows suited to US, UK, and European time zones.",
       },
     ],
-    futureToolSlot: null,
+    futureToolSlot: {
+      eyebrow: "Free Interactive Tool",
+      title: "Estimate your MVP budget before booking a call",
+      description:
+        "Use our free App Development Cost Calculator to explore how platform, complexity, design, and core features affect your initial MVP budget and timeline.",
+      href: "/tools/app-cost-calculator",
+      ctaLabel: "Open Cost Calculator",
+    },
   },
   {
     slug: "mobile-app-development",
@@ -509,7 +516,14 @@ export const SERVICE_PAGES: ServicePageData[] = [
         a: "You receive complete source code and build documentation. We also offer optional post-launch support for OS updates, performance monitoring, and v2 feature sprints.",
       },
     ],
-    futureToolSlot: null,
+    futureToolSlot: {
+      eyebrow: "Free Interactive Tool",
+      title: "Estimate your iOS & Android app development budget",
+      description:
+        "Compare Android-only vs cross-platform Flutter builds and see how notifications, billing, and backend features shape your budget range.",
+      href: "/tools/app-cost-calculator",
+      ctaLabel: "Open Cost Calculator",
+    },
   },
   {
     slug: "ai-automation",
@@ -713,7 +727,14 @@ export const SERVICE_PAGES: ServicePageData[] = [
         a: "Yes. We avoid overly complex black-box setups, provide clear failure notifications, and hand over concise documentation so your team knows exactly how every workflow operates.",
       },
     ],
-    futureToolSlot: null,
+    futureToolSlot: {
+      eyebrow: "Free Interactive Tool",
+      title: "Calculate your potential AI automation ROI",
+      description:
+        "Model your team's weekly manual hours, hourly labor cost, and operating fees to see estimated monthly capacity reclaimed and payback period.",
+      href: "/tools/automation-roi-calculator",
+      ctaLabel: "Open ROI Calculator",
+    },
   },
   {
     slug: "saas-development",
@@ -929,7 +950,14 @@ export const SERVICE_PAGES: ServicePageData[] = [
         a: "Yes. After launch, you can either take the codebase completely in-house or continue with Techbckp on scoped feature sprints or a flexible maintenance engagement.",
       },
     ],
-    futureToolSlot: null,
+    futureToolSlot: {
+      eyebrow: "Free Interactive Tool",
+      title: "Estimate your custom SaaS build cost & timeline",
+      description:
+        "Select SaaS Platform in our free App Development Cost Calculator to model billing, admin dashboards, integrations, and AI capabilities.",
+      href: "/tools/app-cost-calculator",
+      ctaLabel: "Open Cost Calculator",
+    },
   },
 ];
 

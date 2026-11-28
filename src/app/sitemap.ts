@@ -3,6 +3,7 @@ import type { MetadataRoute } from "next";
 import { getSortedPosts } from "@/lib/blog";
 import { getSiteUrl } from "@/lib/seo";
 import { getAllServicePages } from "@/lib/service-pages";
+import { getAllFreeTools } from "@/lib/tools/catalog";
 
 function toValidDate(value: string | Date): Date {
   const date = value instanceof Date ? value : new Date(value);
@@ -77,6 +78,21 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.9,
   }));
 
+  const toolRoutes: MetadataRoute.Sitemap = [
+    {
+      url: `${siteUrl}/tools`,
+      lastModified: now,
+      changeFrequency: "weekly",
+      priority: 0.9,
+    },
+    ...getAllFreeTools().map((tool) => ({
+      url: `${siteUrl}${tool.href}`,
+      lastModified: now,
+      changeFrequency: "monthly" as const,
+      priority: 0.9,
+    })),
+  ];
+
   const posts = await getSortedPosts();
   const seenSlugs = new Set<string>();
   const postRoutes: MetadataRoute.Sitemap = [];
@@ -94,5 +110,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     });
   }
 
-  return [...staticRoutes, ...serviceRoutes, ...postRoutes];
+  return [...staticRoutes, ...serviceRoutes, ...toolRoutes, ...postRoutes];
 }

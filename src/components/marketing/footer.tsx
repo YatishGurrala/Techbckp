@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ConsentPreferencesButton } from "@/components/analytics/consent-preferences-button";
 import { LogoLockup } from "@/components/marketing/logo-lockup";
 import { getAllServicePages } from "@/lib/service-pages";
+import { getAllFreeTools } from "@/lib/tools/catalog";
 
 type FooterProps = {
   variant?: "light" | "dark";
@@ -10,6 +11,7 @@ type FooterProps = {
 
 const PRIMARY_LINKS = [
   { href: "/services", label: "Services" },
+  { href: "/tools", label: "Free Tools" },
   { href: "/process", label: "Process" },
   { href: "/pricing", label: "Pricing" },
   { href: "/blog", label: "Blog" },
@@ -28,6 +30,10 @@ export function Footer({ variant = "light" }: FooterProps) {
   const serviceLinks = getAllServicePages().map((page) => ({
     href: `/services/${page.slug}`,
     label: page.navLabel,
+  }));
+  const toolLinks = getAllFreeTools().map((tool) => ({
+    href: tool.href,
+    label: tool.shortName,
   }));
 
   if (isDark) {
@@ -55,8 +61,17 @@ export function Footer({ variant = "light" }: FooterProps) {
           </div>
 
           <div className="flex flex-col items-center justify-between gap-4 border-t border-zinc-800 pt-6 md:flex-row">
-            <nav aria-label="Service pages" className="flex flex-wrap justify-center gap-x-6 gap-y-2">
+            <nav aria-label="Service and tool pages" className="flex flex-wrap justify-center gap-x-6 gap-y-2">
               {serviceLinks.map((item) => (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className="text-xs font-medium text-zinc-400 transition-colors hover:text-orange-400"
+                >
+                  {item.label}
+                </Link>
+              ))}
+              {toolLinks.map((item) => (
                 <Link
                   key={item.href}
                   href={item.href}
@@ -122,13 +137,26 @@ export function Footer({ variant = "light" }: FooterProps) {
         </div>
 
         <nav
-          aria-label="Service pages"
+          aria-label="Service and tool pages"
           className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 border-t border-zinc-200 pt-6 dark:border-zinc-800 md:justify-start"
         >
           <span className="text-xs font-semibold uppercase tracking-wider text-zinc-500">
             Capabilities:
           </span>
           {serviceLinks.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              className="text-xs font-medium text-zinc-700 transition-colors hover:text-orange-500 hover:underline dark:text-zinc-400 dark:hover:text-orange-400"
+            >
+              {item.label}
+            </Link>
+          ))}
+          <span className="hidden text-zinc-300 dark:text-zinc-700 sm:inline" aria-hidden>|</span>
+          <span className="text-xs font-semibold uppercase tracking-wider text-zinc-500">
+            Free Tools:
+          </span>
+          {toolLinks.map((item) => (
             <Link
               key={item.href}
               href={item.href}

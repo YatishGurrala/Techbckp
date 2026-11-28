@@ -13,6 +13,7 @@ import {
   buildPageMetadata,
 } from "@/lib/seo";
 import { getServicePagesForBlogPost } from "@/lib/service-pages";
+import { getToolForBlogPost } from "@/lib/tools/catalog";
 
 type BlogPostPageProps = {
   params: Promise<{ slug: string }>;
@@ -69,6 +70,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
   const related = allPosts.filter((candidate) => candidate.slug !== post.slug).slice(0, 2);
   const relatedServices = getServicePagesForBlogPost(post.category, post.slug);
   const primaryService = relatedServices[0];
+  const recommendedTool = getToolForBlogPost(post.category, post.slug);
 
   return (
     <PageShell footerVariant="dark">
@@ -126,6 +128,29 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
         <Link href="/blog" className="mt-8 inline-flex text-sm font-semibold text-[#ff8400]">
           ← Back to Blog
         </Link>
+
+        {/* Contextual Free Tool Promo */}
+        <section className="mt-10 rounded-xl border border-primary-container/35 bg-primary-fixed/20 p-6">
+          <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-widest text-primary">
+                Free Planning Tool
+              </p>
+              <h2 className="mt-1 text-lg font-bold text-zinc-900 dark:text-white">
+                {recommendedTool.name}
+              </h2>
+              <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">
+                {recommendedTool.tagline}
+              </p>
+            </div>
+            <Link
+              href={recommendedTool.href}
+              className="whitespace-nowrap rounded-lg bg-primary-container px-5 py-2.5 text-sm font-semibold text-on-primary-container transition-opacity hover:opacity-90"
+            >
+              Try Free Tool →
+            </Link>
+          </div>
+        </section>
 
         {relatedServices.length > 0 ? (
           <section className="mt-14 border-t border-zinc-100 pt-10 dark:border-zinc-800">
