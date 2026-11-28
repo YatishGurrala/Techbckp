@@ -4,7 +4,10 @@ export type ClientAnalyticsEventName =
   | "cta_click"
   | "email_click"
   | "booking_click"
-  | "brief_copied";
+  | "brief_copied"
+  | "tool_used"
+  | "calculator_completed"
+  | "result_copied";
 
 export type AnalyticsEventValue = string | number | boolean | undefined;
 export type ClientAnalyticsParams = Record<string, AnalyticsEventValue>;
@@ -17,6 +20,9 @@ export const ALLOWED_ANALYTICS_KEYS = new Set([
   "budget",
   "timeline",
   "source",
+  "tool",
+  "project_type",
+  "complexity",
   "utm_source",
   "utm_medium",
   "utm_campaign",

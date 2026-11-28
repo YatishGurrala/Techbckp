@@ -18,7 +18,7 @@ export function Navbar() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const topNavItems = navItems.filter((item) =>
-    ["/services", "/process", "/pricing", "/blog", "/about"].includes(item.href),
+    ["/services", "/tools", "/process", "/pricing", "/blog", "/about"].includes(item.href),
   );
 
   useEffect(() => {
