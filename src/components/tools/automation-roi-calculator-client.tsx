@@ -209,12 +209,18 @@ export function AutomationRoiCalculatorClient() {
         <div className="ambient-shadow space-y-6 rounded-2xl border border-outline-variant bg-surface-container-lowest p-6 md:p-8">
           <div>
             <p className="text-xs font-semibold uppercase tracking-widest text-primary-container">
-              Estimated Automation Impact
+              Annual Net Operating Savings
             </p>
             <div className="mt-2 text-3xl font-extrabold tracking-tight text-on-background sm:text-4xl">
               {formatUsd(result.annualNetSavingsUsd)}{" "}
-              <span className="text-base font-semibold text-tertiary">/ year net</span>
+              <span className="text-base font-semibold text-tertiary">/ year</span>
             </div>
+            <p className="mt-1 text-xs font-medium text-on-surface-variant">
+              Before one-time setup · Year-1 net benefit after setup:{" "}
+              <span className="font-bold text-on-background">
+                {formatUsd(result.firstYearNetBenefitUsd)}
+              </span>
+            </p>
             <p className="mt-1 text-xs text-tertiary">
               Illustrative capacity value reclaimed — not guaranteed cash cost reduction.
             </p>
@@ -287,7 +293,7 @@ export function AutomationRoiCalculatorClient() {
 
             <div className="rounded-xl bg-surface-container-low p-4">
               <p className="text-[11px] font-semibold uppercase tracking-wider text-tertiary">
-                Year-1 Net Benefit
+                Year-1 Net (After Setup)
               </p>
               <p className="mt-1 text-xl font-extrabold text-on-background">
                 {formatUsd(result.firstYearNetBenefitUsd)}

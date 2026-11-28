@@ -22,6 +22,9 @@ describe("automation-roi-calculator", () => {
     expect(res.firstYearRoiPercent).toBeGreaterThan(500);
     expect(res.status).toBe("positive");
     expect(res.summaryText).toContain("capacity value reclaimed");
+    expect(res.summaryText).toContain("Annual Net Operating Savings (before setup): $21,732/year");
+    expect(res.summaryText).toContain("First-Year Net Benefit (after setup cost): $19,732");
+    expect(res.estimateParam).not.toMatch(/@/);
   });
 
   it("handles zero inputs cleanly without NaN or Infinity", () => {
@@ -75,6 +78,37 @@ describe("automation-roi-calculator", () => {
     expect(res.paybackMonths).toBe(0);
     expect(res.status).toBe("positive");
     expect(res.summaryText).toContain("Immediate");
+  });
+
+  it("never reports immediate payback when implementation cost is zero and net monthly savings are zero or negative", () => {
+    const zeroSavings = calculateAutomationRoi({
+      employees: 2,
+      hoursPerEmployeePerWeek: 0,
+      hourlyLaborCostUsd: 40,
+      automationPercent: 50,
+      implementationCostUsd: 0,
+      monthlyOperatingCostUsd: 0,
+    });
+    expect(zeroSavings.netMonthlySavingsUsd).toBe(0);
+    expect(zeroSavings.paybackAchievable).toBe(false);
+    expect(zeroSavings.paybackMonths).toBeNull();
+    expect(zeroSavings.summaryText).not.toContain("Immediate");
+    expect(zeroSavings.summaryText).toContain("Not achieved");
+
+    const negativeSavings = calculateAutomationRoi({
+      employees: 1,
+      hoursPerEmployeePerWeek: 1,
+      hourlyLaborCostUsd: 20,
+      automationPercent: 50,
+      implementationCostUsd: 0,
+      monthlyOperatingCostUsd: 200,
+    });
+    expect(negativeSavings.netMonthlySavingsUsd).toBeLessThan(0);
+    expect(negativeSavings.paybackAchievable).toBe(false);
+    expect(negativeSavings.paybackMonths).toBeNull();
+    expect(negativeSavings.status).toBe("negative");
+    expect(negativeSavings.summaryText).not.toContain("Immediate");
+    expect(negativeSavings.summaryText).toContain("Not achieved");
   });
 
   it("clamps negative and out-of-range inputs safely", () => {

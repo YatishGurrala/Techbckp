@@ -131,19 +131,49 @@ export default function AutomationRoiCalculatorPage() {
             <h2 className="text-headline-lg text-on-background">Formulas &amp; assumptions</h2>
             <ul className="mt-4 space-y-2.5 text-sm text-tertiary">
               <li>
-                <strong className="text-on-background">Hours saved / month:</strong> `Employees × Weekly Hours × (52 ÷ 12) × Automation %`
+                <strong className="text-on-background">Hours saved / month:</strong>{" "}
+                <code className="rounded bg-surface-container px-1.5 py-0.5 text-xs text-on-background">
+                  Employees × Weekly Hours × (52 ÷ 12) × Automation %
+                </code>
               </li>
               <li>
-                <strong className="text-on-background">Gross monthly savings:</strong> `Hours Saved × Hourly Labor Cost` (capacity value)
+                <strong className="text-on-background">Gross monthly savings:</strong>{" "}
+                <code className="rounded bg-surface-container px-1.5 py-0.5 text-xs text-on-background">
+                  Hours Saved × Hourly Labor Cost
+                </code>{" "}
+                (capacity value)
               </li>
               <li>
-                <strong className="text-on-background">Net monthly savings:</strong> `Gross Monthly Savings − Monthly Operating Cost`
+                <strong className="text-on-background">Net monthly operating savings:</strong>{" "}
+                <code className="rounded bg-surface-container px-1.5 py-0.5 text-xs text-on-background">
+                  Gross Monthly Savings − Monthly Operating Cost
+                </code>
               </li>
               <li>
-                <strong className="text-on-background">Payback period:</strong> `Implementation Cost ÷ Net Monthly Savings` (not achieved if net monthly savings ≤ $0)
+                <strong className="text-on-background">Annual net operating savings:</strong>{" "}
+                <code className="rounded bg-surface-container px-1.5 py-0.5 text-xs text-on-background">
+                  Net Monthly Operating Savings × 12
+                </code>{" "}
+                (before one-time setup)
               </li>
               <li>
-                <strong className="text-on-background">First-year ROI:</strong> `(Annual Net Savings − Setup Cost) ÷ (Setup Cost + 12 × Monthly Operating Cost)`
+                <strong className="text-on-background">First-year net benefit (after setup):</strong>{" "}
+                <code className="rounded bg-surface-container px-1.5 py-0.5 text-xs text-on-background">
+                  Annual Net Operating Savings − Implementation Cost
+                </code>
+              </li>
+              <li>
+                <strong className="text-on-background">Payback period:</strong>{" "}
+                <code className="rounded bg-surface-container px-1.5 py-0.5 text-xs text-on-background">
+                  Implementation Cost ÷ Net Monthly Operating Savings
+                </code>{" "}
+                (not achieved if net monthly savings ≤ $0)
+              </li>
+              <li>
+                <strong className="text-on-background">First-year ROI:</strong>{" "}
+                <code className="rounded bg-surface-container px-1.5 py-0.5 text-xs text-on-background">
+                  First-Year Net Benefit ÷ (Setup Cost + 12 × Monthly Operating Cost)
+                </code>
               </li>
             </ul>
           </div>

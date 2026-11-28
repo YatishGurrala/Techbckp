@@ -59,19 +59,36 @@ describe("app-cost-calculator", () => {
     expect(saasResult.recommendedServiceSlug).toBe("saas-development");
   });
 
-  it("keeps breakdown items summing consistently to final min/max range", () => {
-    const result = calculateAppCost({
-      projectType: "mobile",
-      platform: "ios_android",
-      complexity: "medium",
-      design: "custom",
-      features: ["auth", "notifications", "testing_cicd"],
-    });
+  it("keeps breakdown items summing exactly to final min/max range and copied summary", () => {
+    const scenarios = [
+      DEFAULT_APP_COST_INPUT,
+      {
+        projectType: "mobile" as const,
+        platform: "ios_android" as const,
+        complexity: "medium" as const,
+        design: "custom" as const,
+        features: ["auth" as const, "notifications" as const, "testing_cicd" as const],
+      },
+      {
+        projectType: "saas" as const,
+        platform: "web" as const,
+        complexity: "advanced" as const,
+        design: "brand_system" as const,
+        features: ["auth" as const, "payments" as const, "admin_dashboard" as const, "ai_capabilities" as const],
+      },
+    ];
 
-    const sumMin = result.breakdown.reduce((acc, item) => acc + item.minUsd, 0);
-    const sumMax = result.breakdown.reduce((acc, item) => acc + item.maxUsd, 0);
-    expect(Math.abs(sumMin - result.minCostUsd)).toBeLessThanOrEqual(100);
-    expect(Math.abs(sumMax - result.maxCostUsd)).toBeLessThanOrEqual(100);
+    for (const scenario of scenarios) {
+      const result = calculateAppCost(scenario);
+      const sumMin = result.breakdown.reduce((acc, item) => acc + item.minUsd, 0);
+      const sumMax = result.breakdown.reduce((acc, item) => acc + item.maxUsd, 0);
+      expect(sumMin).toBe(result.minCostUsd);
+      expect(sumMax).toBe(result.maxCostUsd);
+      expect(result.scopeSummary).toContain(
+        `$${result.minCostUsd.toLocaleString("en-US")} – $${result.maxCostUsd.toLocaleString("en-US")} USD`,
+      );
+      expect(result.estimateParam).not.toMatch(/@/);
+    }
   });
 });
 

@@ -203,21 +203,21 @@ export const FEATURE_OPTIONS: Array<{
     id: "payments",
     label: "Payments & Subscriptions",
     description: "Stripe Checkout, billing portal, invoices, or store billing",
-    minUsd: 650,
+    minUsd: 600,
     weeks: 0.75,
   },
   {
     id: "admin_dashboard",
     label: "Admin & Analytics Dashboard",
     description: "User management, operational metrics, and content controls",
-    minUsd: 750,
+    minUsd: 800,
     weeks: 1,
   },
   {
     id: "notifications",
     label: "Email & Push Notifications",
     description: "Transactional emails, digests, or mobile push alerts",
-    minUsd: 450,
+    minUsd: 400,
     weeks: 0.5,
   },
   {
@@ -238,14 +238,14 @@ export const FEATURE_OPTIONS: Array<{
     id: "realtime_chat",
     label: "Real-Time Chat & Live Updates",
     description: "Messaging, presence, or live collaborative state",
-    minUsd: 950,
+    minUsd: 900,
     weeks: 1,
   },
   {
     id: "testing_cicd",
     label: "Automated Testing & CI/CD Hardening",
     description: "Automated E2E/unit test coverage, staging env, monitoring",
-    minUsd: 550,
+    minUsd: 600,
     weeks: 0.5,
   },
 ];
@@ -376,12 +376,8 @@ export function calculateAppCost(rawInput: AppCostInput): AppCostResult {
     });
   }
 
-  const minCostUsd = roundToNearestHundred(
-    breakdown.reduce((sum, item) => sum + item.minUsd, 0),
-  );
-  const maxCostUsd = roundToNearestHundred(
-    breakdown.reduce((sum, item) => sum + item.maxUsd, 0),
-  );
+  const minCostUsd = breakdown.reduce((sum, item) => sum + item.minUsd, 0);
+  const maxCostUsd = breakdown.reduce((sum, item) => sum + item.maxUsd, 0);
 
   const rawWeeks =
     (projectTypeMeta.baseWeeks +

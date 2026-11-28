@@ -121,7 +121,7 @@ export function calculateAutomationRoi(rawInput: AutomationRoiInput): Automation
   const roiLabel =
     firstYearRoiPercent === null ? "N/A ($0 first-year cost)" : `${firstYearRoiPercent}%`;
 
-  const estimateParam = `${monthlyHoursSaved} hrs/mo saved, est. ${formatUsd(annualNetSavingsUsd)}/yr net`;
+  const estimateParam = `${monthlyHoursSaved} hrs/mo saved, Yr-1 net ${formatUsd(firstYearNetBenefitUsd)}`;
 
   const summaryText = [
     "Techbckp AI Automation ROI Estimate (Illustrative)",
@@ -130,8 +130,9 @@ export function calculateAutomationRoi(rawInput: AutomationRoiInput): Automation
     `Implementation Cost: ${formatUsd(input.implementationCostUsd)} | Monthly Operating Cost: ${formatUsd(input.monthlyOperatingCostUsd)}/mo`,
     `Estimated Hours Saved: ${monthlyHoursSaved} hrs/month`,
     `Gross Monthly Labor Capacity Value: ${formatUsd(grossMonthlySavingsUsd)}/month`,
-    `Net Monthly Savings: ${formatUsd(netMonthlySavingsUsd)}/month`,
-    `Annual Net Savings: ${formatUsd(annualNetSavingsUsd)}/year`,
+    `Net Monthly Operating Savings: ${formatUsd(netMonthlySavingsUsd)}/month`,
+    `Annual Net Operating Savings (before setup): ${formatUsd(annualNetSavingsUsd)}/year`,
+    `First-Year Net Benefit (after setup cost): ${formatUsd(firstYearNetBenefitUsd)}`,
     `Estimated Payback Period: ${paybackLabel}`,
     `Estimated First-Year ROI: ${roiLabel}`,
     "",
