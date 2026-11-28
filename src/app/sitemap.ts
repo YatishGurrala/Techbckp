@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 
 import { getSortedPosts } from "@/lib/blog";
 import { getSiteUrl } from "@/lib/seo";
+import { getAllServicePages } from "@/lib/service-pages";
 
 function toValidDate(value: string | Date): Date {
   const date = value instanceof Date ? value : new Date(value);
@@ -69,6 +70,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
   ];
 
+  const serviceRoutes: MetadataRoute.Sitemap = getAllServicePages().map((service) => ({
+    url: `${siteUrl}/services/${encodeURIComponent(service.slug)}`,
+    lastModified: now,
+    changeFrequency: "monthly",
+    priority: 0.9,
+  }));
+
   const posts = await getSortedPosts();
   const seenSlugs = new Set<string>();
   const postRoutes: MetadataRoute.Sitemap = [];
@@ -86,5 +94,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     });
   }
 
-  return [...staticRoutes, ...postRoutes];
+  return [...staticRoutes, ...serviceRoutes, ...postRoutes];
 }

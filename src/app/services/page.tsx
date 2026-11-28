@@ -1,21 +1,25 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 
 import { CTASection } from "@/components/marketing/cta-section";
 import { PageShell } from "@/components/marketing/page-shell";
 import { ServiceCards } from "@/components/marketing/service-cards";
 import { JsonLd } from "@/components/seo/json-ld";
 import { buildBreadcrumbJsonLd, buildPageMetadata, buildServicesJsonLd } from "@/lib/seo";
+import { getAllServicePages } from "@/lib/service-pages";
 import { services } from "@/lib/site-data";
 
 export const metadata: Metadata = buildPageMetadata({
   title: "Services",
   description:
-    "Execution-focused systems for MVPs, business automation, conversion websites, and content growth. Built for founders and growing businesses.",
+    "Execution-focused systems for MVP development, custom mobile apps, SaaS platforms, AI workflow automation, and conversion websites.",
   path: "/services",
 });
 
 export default function ServicesPage() {
+  const dedicatedPages = getAllServicePages();
+
   return (
     <PageShell>
       <JsonLd data={buildServicesJsonLd(services)} />
@@ -32,6 +36,45 @@ export default function ServicesPage() {
           surgical speed.
         </p>
       </section>
+
+      {/* Dedicated Commercial Service Pages */}
+      <section className="page-wrap pb-8">
+        <div className="mb-6">
+          <p className="mb-2 text-xs font-semibold uppercase tracking-widest text-primary-container">
+            Explore by Capability
+          </p>
+          <h2 className="text-headline-lg text-on-background">Dedicated Engineering Services</h2>
+        </div>
+        <div className="grid grid-cols-1 gap-gutter sm:grid-cols-2 lg:grid-cols-4">
+          {dedicatedPages.map((page) => (
+            <Link
+              key={page.slug}
+              href={`/services/${page.slug}`}
+              className="group ambient-shadow flex flex-col justify-between rounded-xl border border-outline-variant bg-surface-container-lowest p-6 transition-colors hover:border-primary-container"
+            >
+              <div>
+                <span className="inline-block rounded-full bg-primary-fixed px-3 py-0.5 text-xs font-semibold text-on-primary-fixed-variant">
+                  {page.pillar}
+                </span>
+                <h3 className="mt-3 text-lg font-bold text-on-background transition-colors group-hover:text-primary-container">
+                  {page.shortName}
+                </h3>
+                <p className="mt-2 line-clamp-3 text-sm text-tertiary">{page.valueProposition}</p>
+              </div>
+              <div className="mt-5 flex items-center justify-between border-t border-outline-variant pt-4 text-xs font-semibold text-on-surface-variant">
+                <span>{page.quickFacts.typicalTimeline}</span>
+                <span className="inline-flex items-center gap-1 text-primary-container">
+                  Explore
+                  <span className="material-symbols-outlined transition-transform group-hover:translate-x-1" style={{ fontSize: 16 }} aria-hidden>
+                    arrow_forward
+                  </span>
+                </span>
+              </div>
+            </Link>
+          ))}
+        </div>
+      </section>
+
       <ServiceCards services={services} />
 
       <section className="page-wrap pb-section-gap">
