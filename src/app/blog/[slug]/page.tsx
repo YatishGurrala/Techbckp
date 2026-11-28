@@ -12,6 +12,7 @@ import {
   buildBreadcrumbJsonLd,
   buildPageMetadata,
 } from "@/lib/seo";
+import { getServicePagesForBlogPost } from "@/lib/service-pages";
 
 type BlogPostPageProps = {
   params: Promise<{ slug: string }>;
@@ -66,6 +67,8 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
   }
 
   const related = allPosts.filter((candidate) => candidate.slug !== post.slug).slice(0, 2);
+  const relatedServices = getServicePagesForBlogPost(post.category, post.slug);
+  const primaryService = relatedServices[0];
 
   return (
     <PageShell footerVariant="dark">
@@ -124,6 +127,38 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
           ← Back to Blog
         </Link>
 
+        {relatedServices.length > 0 ? (
+          <section className="mt-14 border-t border-zinc-100 pt-10 dark:border-zinc-800">
+            <div className="mb-6 flex items-center justify-between gap-4">
+              <h2 className="text-xl font-bold tracking-tight text-zinc-900 dark:text-white">
+                How Techbckp Can Help
+              </h2>
+              <Link href="/services" className="text-sm font-semibold text-[#ff8400] hover:underline">
+                All services →
+              </Link>
+            </div>
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+              {relatedServices.map((service) => (
+                <Link
+                  key={service.slug}
+                  href={`/services/${service.slug}`}
+                  className="group rounded-xl border border-zinc-200 bg-white p-5 transition hover:border-[#ff8400] hover:shadow-md dark:border-zinc-800 dark:bg-zinc-900"
+                >
+                  <p className="text-xs font-semibold uppercase tracking-wider text-[#ff8400]">
+                    {service.pillar} · {service.quickFacts.typicalTimeline}
+                  </p>
+                  <h3 className="mt-2 text-lg font-semibold tracking-tight text-zinc-900 transition-colors group-hover:text-[#ff8400] dark:text-white">
+                    {service.shortName} Services
+                  </h3>
+                  <p className="mt-2 line-clamp-2 text-sm text-zinc-600 dark:text-zinc-400">
+                    {service.valueProposition}
+                  </p>
+                </Link>
+              ))}
+            </div>
+          </section>
+        ) : null}
+
         {related.length > 0 ? (
           <section className="mt-16 border-t border-zinc-100 pt-12 dark:border-zinc-800">
             <div className="mb-8 flex items-center justify-between gap-4">
@@ -160,7 +195,11 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
         title="Need help shipping faster?"
         body="If this article is close to what you are building, we can help you execute it end-to-end."
         primaryLabel="Start Your Project"
-        primaryHref="/contact"
+        primaryHref={
+          primaryService
+            ? `/contact?service=${encodeURIComponent(primaryService.contactServiceParam)}&source=blog_${post.slug}`
+            : "/contact"
+        }
       />
     </PageShell>
   );

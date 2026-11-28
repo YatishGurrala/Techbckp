@@ -182,6 +182,30 @@ export function buildServicesJsonLd(services: Service[]) {
   };
 }
 
+export function buildServiceDetailJsonLd(service: {
+  slug: string;
+  shortName: string;
+  seoDescription: string;
+}) {
+  const siteUrl = getSiteUrl();
+  const serviceUrl = `${siteUrl}/services/${encodeURIComponent(service.slug)}`;
+
+  return {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: `${service.shortName} Services`,
+    serviceType: service.shortName,
+    description: service.seoDescription,
+    url: serviceUrl,
+    areaServed: ["United States", "United Kingdom", "Europe", "Worldwide"],
+    provider: {
+      "@type": "Organization",
+      name: SITE_NAME,
+      url: siteUrl,
+    },
+  };
+}
+
 export function buildFaqJsonLd(faqs: Array<{ q: string; a: string }>) {
   return {
     "@context": "https://schema.org",

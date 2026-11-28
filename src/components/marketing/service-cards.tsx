@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 
 import { TrackedLink } from "@/components/analytics/tracked-link";
+import { getAllServicePages, OVERVIEW_TO_SERVICE_SLUG } from "@/lib/service-pages";
 import type { Service } from "@/lib/site-data";
 
 type ServiceCardsProps = {
@@ -24,6 +25,8 @@ export function ServiceCards({ services }: ServiceCardsProps) {
     <section className="mx-auto grid max-w-7xl grid-cols-1 gap-gutter px-6 py-section-gap lg:px-8 md:grid-cols-2">
       {services.map((service) => {
         const meta = iconFor(service.name);
+        const detailHref = OVERVIEW_TO_SERVICE_SLUG[service.name];
+
         return (
           <article
             key={service.name}
@@ -70,14 +73,24 @@ export function ServiceCards({ services }: ServiceCardsProps) {
               </div>
             </div>
 
-            <TrackedLink
-              href={`/contact?service=${encodeURIComponent(service.name)}&source=services_page`}
-              eventName="cta_click"
-              eventParams={{ location: "service_card", service: service.name }}
-              className="rounded border border-on-background py-3 text-center text-label-bold text-on-background transition-colors hover:bg-on-background hover:text-white"
-            >
-              Start Project
-            </TrackedLink>
+            <div className="flex flex-col gap-2 sm:flex-row">
+              <TrackedLink
+                href={`/contact?service=${encodeURIComponent(service.name)}&source=services_page`}
+                eventName="cta_click"
+                eventParams={{ location: "service_card", service: service.name }}
+                className="flex-1 rounded border border-on-background py-3 text-center text-label-bold text-on-background transition-colors hover:bg-on-background hover:text-white"
+              >
+                Start Project
+              </TrackedLink>
+              {detailHref ? (
+                <Link
+                  href={detailHref}
+                  className="inline-flex items-center justify-center rounded border border-outline-variant bg-surface-container-low px-4 py-3 text-label-bold text-on-background transition-colors hover:border-primary-container hover:text-primary-container"
+                >
+                  Details →
+                </Link>
+              ) : null}
+            </div>
           </article>
         );
       })}
@@ -89,6 +102,7 @@ export function ServicesBento({ services }: ServiceCardsProps) {
   // Bento layout used on landing page: first 3 services as small cards, last as full-width dark feature card
   const small = services.slice(0, 3);
   const feature = services[3];
+  const dedicatedPages = getAllServicePages();
 
   return (
     <section className="mx-auto max-w-7xl px-6 py-section-gap lg:px-8" id="services">
@@ -103,10 +117,11 @@ export function ServicesBento({ services }: ServiceCardsProps) {
         {small.map((service, i) => {
           const meta = iconFor(service.name);
           const span = i === 0 ? "md:col-span-2" : "md:col-span-1";
+          const href = OVERVIEW_TO_SERVICE_SLUG[service.name] ?? "/services";
           return (
             <Link
               key={service.name}
-              href="/services"
+              href={href}
               className={`group ambient-shadow flex flex-col justify-between rounded-xl border border-outline-variant bg-surface-container-lowest p-stack-lg transition-colors hover:border-primary-container ${span}`}
             >
               <div>
@@ -118,11 +133,9 @@ export function ServicesBento({ services }: ServiceCardsProps) {
               </div>
               <div className="flex items-end justify-between">
                 <span className="text-label-bold text-on-surface-variant">Starting at {service.price}</span>
-                {i === 0 ? (
-                  <span className="material-symbols-outlined transition-transform group-hover:translate-x-2" aria-hidden>
-                    arrow_forward
-                  </span>
-                ) : null}
+                <span className="material-symbols-outlined transition-transform group-hover:translate-x-1" aria-hidden>
+                  arrow_forward
+                </span>
               </div>
             </Link>
           );
@@ -161,6 +174,32 @@ export function ServicesBento({ services }: ServiceCardsProps) {
             </div>
           </div>
         ) : null}
+      </div>
+
+      {/* Dedicated engineering service pages strip */}
+      <div className="mt-10 rounded-xl border border-outline-variant bg-surface-container-low p-6">
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+          <p className="text-xs font-semibold uppercase tracking-widest text-primary-container">
+            Specialized Service Guides
+          </p>
+          <Link href="/services" className="text-xs font-semibold text-on-background hover:text-primary-container">
+            View all services →
+          </Link>
+        </div>
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          {dedicatedPages.map((page) => (
+            <Link
+              key={page.slug}
+              href={`/services/${page.slug}`}
+              className="group flex items-center justify-between rounded-lg border border-outline-variant bg-surface-container-lowest px-4 py-3 text-sm font-semibold text-on-background transition-colors hover:border-primary-container hover:text-primary-container"
+            >
+              <span>{page.shortName}</span>
+              <span className="material-symbols-outlined text-tertiary transition-transform group-hover:translate-x-1 group-hover:text-primary-container" style={{ fontSize: 18 }} aria-hidden>
+                arrow_forward
+              </span>
+            </Link>
+          ))}
+        </div>
       </div>
     </section>
   );
