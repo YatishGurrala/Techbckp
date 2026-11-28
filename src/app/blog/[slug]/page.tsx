@@ -10,6 +10,7 @@ import { getPostBySlug, getSortedPosts } from "@/lib/blog";
 import {
   buildBlogPostingJsonLd,
   buildBreadcrumbJsonLd,
+  buildFaqJsonLd,
   buildPageMetadata,
 } from "@/lib/seo";
 import { getServicePagesForBlogPost } from "@/lib/service-pages";
@@ -32,7 +33,7 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
   try {
     const post = await getPostBySlug(slug);
     return buildPageMetadata({
-      title: post.title,
+      title: post.seoTitle || post.title,
       description: post.excerpt || `Read ${post.title} on the Techbckp blog.`,
       path: `/blog/${encodeURIComponent(post.slug)}`,
       type: "article",
@@ -67,7 +68,14 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
     permanentRedirect(`/blog/${encodeURIComponent(post.slug)}`);
   }
 
-  const related = allPosts.filter((candidate) => candidate.slug !== post.slug).slice(0, 2);
+  const otherPosts = allPosts.filter((candidate) => candidate.slug !== post.slug);
+  const sameCategory = otherPosts.filter(
+    (candidate) => candidate.category.toLowerCase() === post.category.toLowerCase(),
+  );
+  const differentCategory = otherPosts.filter(
+    (candidate) => candidate.category.toLowerCase() !== post.category.toLowerCase(),
+  );
+  const related = [...sameCategory, ...differentCategory].slice(0, 2);
   const relatedServices = getServicePagesForBlogPost(post.category, post.slug);
   const primaryService = relatedServices[0];
   const recommendedTool = getToolForBlogPost(post.category, post.slug);
@@ -75,6 +83,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
   return (
     <PageShell footerVariant="dark">
       <JsonLd data={buildBlogPostingJsonLd(post)} />
+      {post.faqs && post.faqs.length > 0 ? <JsonLd data={buildFaqJsonLd(post.faqs)} /> : null}
       <JsonLd
         data={buildBreadcrumbJsonLd([
           { name: "Home", path: "/" },
@@ -121,7 +130,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
         </div>
 
         <div
-          className="prose prose-zinc mt-12 max-w-none prose-headings:tracking-tight prose-a:text-[#ff8400] prose-blockquote:border-l-4 prose-blockquote:border-primary prose-blockquote:bg-surface-container-low prose-blockquote:px-6 prose-blockquote:py-4 dark:prose-invert"
+          className="blog-prose mt-12 max-w-none"
           dangerouslySetInnerHTML={{ __html: post.contentHtml }}
         />
 
