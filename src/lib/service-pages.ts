@@ -278,9 +278,9 @@ export const SERVICE_PAGES: ServicePageData[] = [
     ],
     relatedSlugs: ["saas-development", "mobile-app-development", "ai-automation"],
     relatedPostSlugs: [
+      "how-much-does-it-cost-to-build-an-app-in-2027",
+      "mvp-development-cost-guide-for-startup-founders",
       "30-day-mvp-development-system",
-      "scalable-mvp-30-days",
-      "why-most-startups-fail-before-launch",
     ],
     faqs: [
       {
@@ -490,9 +490,9 @@ export const SERVICE_PAGES: ServicePageData[] = [
     ],
     relatedSlugs: ["mvp-development", "saas-development", "ai-automation"],
     relatedPostSlugs: [
+      "how-much-does-it-cost-to-build-an-app-in-2027",
+      "mvp-development-cost-guide-for-startup-founders",
       "30-day-mvp-development-system",
-      "scalable-mvp-30-days",
-      "why-most-startups-fail-before-launch",
     ],
     faqs: [
       {
@@ -702,8 +702,9 @@ export const SERVICE_PAGES: ServicePageData[] = [
     ],
     relatedSlugs: ["saas-development", "mvp-development", "mobile-app-development"],
     relatedPostSlugs: [
+      "how-to-calculate-ai-automation-roi",
+      "how-much-does-ai-automation-cost-small-business",
       "automation-for-niche-businesses",
-      "high-converting-content-systems",
     ],
     faqs: [
       {
@@ -924,9 +925,9 @@ export const SERVICE_PAGES: ServicePageData[] = [
     ],
     relatedSlugs: ["mvp-development", "ai-automation", "mobile-app-development"],
     relatedPostSlugs: [
+      "how-much-does-it-cost-to-build-an-app-in-2027",
+      "mvp-development-cost-guide-for-startup-founders",
       "30-day-mvp-development-system",
-      "scalable-mvp-30-days",
-      "high-converting-content-systems",
     ],
     faqs: [
       {
@@ -981,7 +982,12 @@ export function getServicePagesForBlogPost(category: string, slug: string): Serv
   if (text.includes("automation")) {
     return getRelatedServicePages(["ai-automation", "saas-development"]);
   }
-  if (text.includes("mobile") || text.includes("flutter") || text.includes("android")) {
+  if (
+    text.includes("mobile") ||
+    text.includes("flutter") ||
+    text.includes("android") ||
+    text.includes("build-an-app")
+  ) {
     return getRelatedServicePages(["mobile-app-development", "mvp-development"]);
   }
   if (text.includes("content") || text.includes("saas")) {
