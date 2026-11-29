@@ -2,7 +2,7 @@
 title: "How to Calculate AI Automation ROI for Your Business"
 seoTitle: "How to Calculate AI Automation ROI (Formulas & Examples)"
 excerpt: "A step-by-step formula for calculating AI workflow automation ROI—including capacity vs. cash savings, ongoing operating costs, payback period, and when not to automate."
-date: "2026-11-27"
+date: "2026-11-29"
 category: "Automation"
 readTime: "8 min read"
 author: "Techbckp Team"
@@ -146,7 +146,9 @@ Most repeatable operational workflows (lead routing, client onboarding, invoice 
 
 ---
 
-### References
+### References (Verified November 29, 2026)
+*Third-party vendor pricing is subject to change; confirm current rates directly on each official source.*
+
 - OpenAI Official API Pricing: [openai.com/api/pricing](https://openai.com/api/pricing)
 - Zapier Official Pricing: [zapier.com/pricing](https://zapier.com/pricing)
 - Make.com Official Pricing: [make.com/en/pricing](https://www.make.com/en/pricing)

@@ -98,7 +98,7 @@ async function renderInlineMarkdown(text: string): Promise<string> {
  * Zero-dependency GFM pipe-table renderer that preserves remark-html sanitization
  * for all cell content while outputting responsive scrollable HTML tables.
  */
-async function renderMarkdownWithTables(markdown: string): Promise<string> {
+export async function renderMarkdownWithTables(markdown: string): Promise<string> {
   const lines = markdown.split(/\r?\n/);
   const outputLines: string[] = [];
   const renderedTables: string[] = [];
