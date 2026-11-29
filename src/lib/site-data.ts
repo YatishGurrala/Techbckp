@@ -30,6 +30,7 @@ export const externalLinks = {
 
 export const navItems: NavItem[] = [
   { href: "/services", label: "Services" },
+  { href: "/work", label: "Our Work" },
   { href: "/tools", label: "Free Tools" },
   { href: "/process", label: "Process" },
   { href: "/pricing", label: "Pricing" },

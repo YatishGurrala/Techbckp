@@ -4,6 +4,7 @@ import { ConsentPreferencesButton } from "@/components/analytics/consent-prefere
 import { LogoLockup } from "@/components/marketing/logo-lockup";
 import { getAllServicePages } from "@/lib/service-pages";
 import { getAllFreeTools } from "@/lib/tools/catalog";
+import { getAllWorkProjects } from "@/lib/work-projects";
 
 type FooterProps = {
   variant?: "light" | "dark";
@@ -11,6 +12,7 @@ type FooterProps = {
 
 const PRIMARY_LINKS = [
   { href: "/services", label: "Services" },
+  { href: "/work", label: "Our Work" },
   { href: "/tools", label: "Free Tools" },
   { href: "/process", label: "Process" },
   { href: "/pricing", label: "Pricing" },
@@ -34,6 +36,10 @@ export function Footer({ variant = "light" }: FooterProps) {
   const toolLinks = getAllFreeTools().map((tool) => ({
     href: tool.href,
     label: tool.shortName,
+  }));
+  const workLinks = getAllWorkProjects().map((project) => ({
+    href: `/work/${project.slug}`,
+    label: project.shortName,
   }));
 
   if (isDark) {
@@ -72,6 +78,15 @@ export function Footer({ variant = "light" }: FooterProps) {
                 </Link>
               ))}
               {toolLinks.map((item) => (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className="text-xs font-medium text-zinc-400 transition-colors hover:text-orange-400"
+                >
+                  {item.label}
+                </Link>
+              ))}
+              {workLinks.map((item) => (
                 <Link
                   key={item.href}
                   href={item.href}
@@ -157,6 +172,19 @@ export function Footer({ variant = "light" }: FooterProps) {
             Free Tools:
           </span>
           {toolLinks.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              className="text-xs font-medium text-zinc-700 transition-colors hover:text-orange-500 hover:underline dark:text-zinc-400 dark:hover:text-orange-400"
+            >
+              {item.label}
+            </Link>
+          ))}
+          <span className="hidden text-zinc-300 dark:text-zinc-700 sm:inline" aria-hidden>|</span>
+          <span className="text-xs font-semibold uppercase tracking-wider text-zinc-500">
+            Our Work:
+          </span>
+          {workLinks.map((item) => (
             <Link
               key={item.href}
               href={item.href}

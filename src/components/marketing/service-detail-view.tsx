@@ -294,36 +294,54 @@ export function ServiceDetailView({
 
       {/* Engineering Proof / Internal Products */}
       <section className="page-wrap py-section-gap">
-        <div className="mb-10 max-w-2xl">
-          <p className="mb-2 text-xs font-semibold uppercase tracking-widest text-primary-container">Our Work</p>
-          <h2 className="text-headline-lg text-on-background">Product engineering built by Techbckp</h2>
-          <p className="mt-3 text-body-md text-tertiary">
-            Alongside client engagements, we build and operate our own software products — keeping our engineering standards sharp in real production environments.
-          </p>
+        <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
+          <div className="max-w-2xl">
+            <p className="mb-2 text-xs font-semibold uppercase tracking-widest text-primary-container">Our Work</p>
+            <h2 className="text-headline-lg text-on-background">Product engineering built by Techbckp</h2>
+            <p className="mt-3 text-body-md text-tertiary">
+              Alongside client engagements, we build and operate our own software products — keeping our engineering standards sharp in real production environments.
+            </p>
+          </div>
+          <Link href="/work" className="text-sm font-semibold text-primary-container hover:underline">
+            Explore all work →
+          </Link>
         </div>
         <div className="grid grid-cols-1 gap-gutter md:grid-cols-2">
           {service.workExamples.map((work) => (
             <article
               key={work.name}
-              className="ambient-shadow rounded-xl border border-outline-variant bg-surface-container-lowest p-stack-lg"
+              className="ambient-shadow flex flex-col justify-between rounded-xl border border-outline-variant bg-surface-container-lowest p-stack-lg transition-colors hover:border-primary-container"
             >
-              <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-                <h3 className="text-headline-md text-on-background">{work.name}</h3>
-                <span className="rounded-full bg-surface-container px-3 py-1 text-xs font-semibold text-on-surface-variant">
-                  {work.label}
-                </span>
+              <div>
+                <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+                  <h3 className="text-headline-md text-on-background">{work.name}</h3>
+                  <span className="rounded-full bg-surface-container px-3 py-1 text-xs font-semibold text-on-surface-variant">
+                    {work.label}
+                  </span>
+                </div>
+                <p className="text-body-md text-tertiary">{work.summary}</p>
+                <ul className="mt-4 space-y-2">
+                  {work.highlights.map((h) => (
+                    <li key={h} className="flex items-start gap-2 text-sm text-on-surface-variant">
+                      <span className="material-symbols-outlined mt-0.5 text-primary" style={{ fontSize: 18 }} aria-hidden>
+                        check_circle
+                      </span>
+                      <span>{h}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
-              <p className="text-body-md text-tertiary">{work.summary}</p>
-              <ul className="mt-4 space-y-2">
-                {work.highlights.map((h) => (
-                  <li key={h} className="flex items-start gap-2 text-sm text-on-surface-variant">
-                    <span className="material-symbols-outlined mt-0.5 text-primary" style={{ fontSize: 18 }} aria-hidden>
-                      check_circle
-                    </span>
-                    <span>{h}</span>
-                  </li>
-                ))}
-              </ul>
+              <div className="mt-6 border-t border-outline-variant pt-4">
+                <Link
+                  href={`/work/${work.workSlug}`}
+                  className="inline-flex items-center gap-1 text-sm font-semibold text-primary-container hover:underline"
+                >
+                  Inspect {work.name} Showcase
+                  <span className="material-symbols-outlined" style={{ fontSize: 16 }} aria-hidden>
+                    arrow_forward
+                  </span>
+                </Link>
+              </div>
             </article>
           ))}
         </div>

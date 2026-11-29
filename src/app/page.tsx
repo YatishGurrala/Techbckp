@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { AudienceCards } from "@/components/marketing/audience-cards";
 import { BlogPreview } from "@/components/marketing/blog-preview";
 import { CTASection } from "@/components/marketing/cta-section";
+import { FeaturedWorkSection } from "@/components/marketing/featured-work-section";
 import { HeroSection } from "@/components/marketing/hero-section";
 import { PageShell } from "@/components/marketing/page-shell";
 import { PricingCards } from "@/components/marketing/pricing-cards";
@@ -18,6 +19,7 @@ import {
   qualification,
   services,
 } from "@/lib/site-data";
+import { getAllWorkProjects } from "@/lib/work-projects";
 
 export const metadata: Metadata = buildPageMetadata({
   title: DEFAULT_TITLE,
@@ -28,11 +30,13 @@ export const metadata: Metadata = buildPageMetadata({
 
 export default async function Home() {
   const posts = await getSortedPosts();
+  const workProjects = getAllWorkProjects();
 
   return (
     <PageShell>
       <HeroSection />
       <ServicesBento services={services} />
+      <FeaturedWorkSection projects={workProjects} />
       <AudienceCards audiences={audiences} />
       <ProcessSection steps={processSteps} />
       <QualificationSection qualification={qualification} />

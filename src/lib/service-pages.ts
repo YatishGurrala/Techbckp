@@ -29,6 +29,7 @@ export type ServiceTechItem = {
 
 export type ServiceWorkExample = {
   name: string;
+  workSlug: "citegpt" | "resumeloopai" | "techbckp-free-tools";
   label: "Internal Techbckp Product";
   summary: string;
   highlights: string[];
@@ -257,6 +258,7 @@ export const SERVICE_PAGES: ServicePageData[] = [
     workExamples: [
       {
         name: "CiteGPT",
+        workSlug: "citegpt",
         label: "Internal Techbckp Product",
         summary:
           "An embeddable AI website assistant built and operated by Techbckp to ingest site content and answer visitor questions directly on customer websites.",
@@ -266,13 +268,14 @@ export const SERVICE_PAGES: ServicePageData[] = [
         ],
       },
       {
-        name: "ResumeLoopAI",
+        name: "Techbckp Free Tools",
+        workSlug: "techbckp-free-tools",
         label: "Internal Techbckp Product",
         summary:
-          "A focused AI-assisted web product built by Techbckp demonstrating rapid MVP scoping, structured AI workflows, and clean consumer-ready UX.",
+          "Zero-backend interactive calculators engineered with Next.js static generation and TypeScript—demonstrating lean MVP scoping without unnecessary cloud complexity.",
         highlights: [
-          "Lean v1 scope centered on one clear user workflow",
-          "Modern Next.js & TypeScript foundation built for iterative expansion",
+          "Pure TypeScript calculation engines backed by deterministic unit tests",
+          "Static SEO delivery paired with instant client-side interactivity",
         ],
       },
     ],
@@ -478,7 +481,19 @@ export const SERVICE_PAGES: ServicePageData[] = [
       "A focused mobile MVP typically takes 6 to 8 weeks. Full-featured iOS and Android apps with custom backend APIs generally take 8 to 12+ weeks including store review.",
     workExamples: [
       {
+        name: "ResumeLoopAI",
+        workSlug: "resumeloopai",
+        label: "Internal Techbckp Product",
+        summary:
+          "An internal Techbckp product uniting cross-platform Flutter mobile architecture with shared APIs for AI resume optimization and job tracking.",
+        highlights: [
+          "Shared REST API contracts serving both web and Flutter mobile clients",
+          "Schema-validated document analysis and job-application tracking workflows",
+        ],
+      },
+      {
         name: "CiteGPT",
+        workSlug: "citegpt",
         label: "Internal Techbckp Product",
         summary:
           "Demonstrates Techbckp's end-to-end API architecture, cloud deployment, and real-time conversational UX engineering.",
@@ -691,12 +706,24 @@ export const SERVICE_PAGES: ServicePageData[] = [
     workExamples: [
       {
         name: "CiteGPT",
+        workSlug: "citegpt",
         label: "Internal Techbckp Product",
         summary:
           "Techbckp's own AI website Q&A platform — built to automatically index site pages and answer visitor questions with grounded context.",
         highlights: [
           "Automated content ingestion and retrieval-backed AI responses",
           "Live production embed active on www.techbckp.com",
+        ],
+      },
+      {
+        name: "Techbckp Free Tools",
+        workSlug: "techbckp-free-tools",
+        label: "Internal Techbckp Product",
+        summary:
+          "Includes our AI Automation ROI Calculator—helping operations leaders model hours saved, payback periods, and negative-ROI edge cases before building.",
+        highlights: [
+          "Transparent capacity-vs-cash ROI modeling with zero backend overhead",
+          "Direct non-PII handoff into the Project Brief Builder",
         ],
       },
     ],
@@ -904,6 +931,7 @@ export const SERVICE_PAGES: ServicePageData[] = [
     workExamples: [
       {
         name: "CiteGPT",
+        workSlug: "citegpt",
         label: "Internal Techbckp Product",
         summary:
           "A multi-site SaaS widget platform engineered by Techbckp — combining a hosted management backend, content ingestion, and an embeddable customer script.",
@@ -914,12 +942,13 @@ export const SERVICE_PAGES: ServicePageData[] = [
       },
       {
         name: "ResumeLoopAI",
+        workSlug: "resumeloopai",
         label: "Internal Techbckp Product",
         summary:
-          "An AI-enabled SaaS web product created by Techbckp demonstrating clean onboarding, iterative AI workflows, and scalable web architecture.",
+          "An AI-enabled SaaS web & mobile product created by Techbckp demonstrating clean onboarding, structured AI workflows, and scalable architecture.",
         highlights: [
           "Type-safe web architecture designed for rapid feature iteration",
-          "Production deployment workflow engineered for low operational overhead",
+          "Schema-validated AI document analysis and job-search workflow tooling",
         ],
       },
     ],
