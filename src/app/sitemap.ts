@@ -4,6 +4,7 @@ import { getSortedPosts } from "@/lib/blog";
 import { getSiteUrl } from "@/lib/seo";
 import { getAllServicePages } from "@/lib/service-pages";
 import { getAllFreeTools } from "@/lib/tools/catalog";
+import { getAllWorkProjects } from "@/lib/work-projects";
 
 function toValidDate(value: string | Date): Date {
   const date = value instanceof Date ? value : new Date(value);
@@ -93,6 +94,21 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     })),
   ];
 
+  const workRoutes: MetadataRoute.Sitemap = [
+    {
+      url: `${siteUrl}/work`,
+      lastModified: now,
+      changeFrequency: "monthly",
+      priority: 0.85,
+    },
+    ...getAllWorkProjects().map((project) => ({
+      url: `${siteUrl}/work/${encodeURIComponent(project.slug)}`,
+      lastModified: now,
+      changeFrequency: "monthly" as const,
+      priority: 0.8,
+    })),
+  ];
+
   const posts = await getSortedPosts();
   const seenSlugs = new Set<string>();
   const postRoutes: MetadataRoute.Sitemap = [];
@@ -110,5 +126,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     });
   }
 
-  return [...staticRoutes, ...serviceRoutes, ...toolRoutes, ...postRoutes];
+  return [...staticRoutes, ...serviceRoutes, ...toolRoutes, ...workRoutes, ...postRoutes];
 }

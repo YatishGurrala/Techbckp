@@ -235,6 +235,34 @@ export function buildWebApplicationJsonLd(tool: {
   };
 }
 
+export function buildSoftwareApplicationJsonLd(project: {
+  name: string;
+  description: string;
+  path: string;
+  applicationCategory?: string;
+  liveUrl?: string;
+}) {
+  const siteUrl = getSiteUrl();
+  return {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    name: project.name,
+    description: project.description,
+    url: project.liveUrl
+      ? project.liveUrl.startsWith("http")
+        ? project.liveUrl
+        : absoluteUrl(project.liveUrl)
+      : absoluteUrl(project.path),
+    mainEntityOfPage: absoluteUrl(project.path),
+    applicationCategory: project.applicationCategory ?? "BusinessApplication",
+    creator: {
+      "@type": "Organization",
+      name: SITE_NAME,
+      url: siteUrl,
+    },
+  };
+}
+
 export function buildCollectionPageJsonLd(input: {
   name: string;
   description: string;
